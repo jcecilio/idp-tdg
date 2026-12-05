@@ -6,7 +6,7 @@ Exercícios da matéria, um por pasta. Cada pasta é avaliada pelo [autograde-id
 |---|---|---|
 | 1.2 | Primeiros passos com Git e GitHub | [exercicio-1.2](exercicio-1.2/) |
 | 2.1 | Mapa de Atores da Jornada: Seguro-Desemprego pela URA da CAIXA | [exercicio-2.1](exercicio-2.1/) |
-| 4.1 | API REST de TODO list (POST, GET e PUT) em FastAPI | [exercicio-4.1](exercicio-4.1/) |
+| 4.1 | API REST de TODO list (POST, GET e PUT) em FastAPI | repo próprio: [jcecilio/idp-4.1-api-tarefas](https://github.com/jcecilio/idp-4.1-api-tarefas) |
 
 ## Como validar um exercício
 
@@ -16,6 +16,8 @@ O autograde lê os arquivos da pasta em que é executado:
 cd exercicio-2.1
 autograde validar 2.1
 ```
+
+> **Exercícios com execução real (4.x) ficam em repositório próprio.** Nesses exercícios o autograder confere a estrutura **no GitHub**, a partir da **raiz** do repositório (por exemplo, `app/main.py`), e não da subpasta. O 4.1 começou aqui em `exercicio-4.1/`, tirou 89/100 por causa disso e foi movido para um repo próprio com `git subtree split`, preservando o histórico (veja o PR #1 deste repo).
 
 ## Como adicionar um exercício novo
 
