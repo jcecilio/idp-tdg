@@ -43,5 +43,11 @@ def listar():
     return list(_tarefas.values())
 
 
-# TODO: implemente PUT /tarefas/{id} seguindo o contrato da seção 3.
-# Lembre do 404 quando o id não existir.
+@app.put("/tarefas/{id}")
+def atualizar(id: int, dados: TarefaUpdate):
+    if id not in _tarefas:
+        raise HTTPException(status_code=404, detail="Tarefa não encontrada")
+    tarefa = _tarefas[id]
+    tarefa["titulo"] = dados.titulo
+    tarefa["concluida"] = dados.concluida
+    return tarefa
