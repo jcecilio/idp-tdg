@@ -6,6 +6,7 @@ Exercícios da matéria, um por pasta. Cada pasta é avaliada pelo [autograde-id
 |---|---|---|
 | 1.2 | Primeiros passos com Git e GitHub | [exercicio-1.2](exercicio-1.2/) |
 | 2.1 | Mapa de Atores da Jornada: Seguro-Desemprego pela URA da CAIXA | [exercicio-2.1](exercicio-2.1/) |
+| 4.1 | API REST de TODO list (POST, GET e PUT) em FastAPI | [exercicio-4.1](exercicio-4.1/) |
 
 ## Como validar um exercício
 
