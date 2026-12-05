@@ -7,6 +7,7 @@ Exercícios da matéria, um por pasta. Cada pasta é avaliada pelo [autograde-id
 | 1.2 | Primeiros passos com Git e GitHub | [exercicio-1.2](exercicio-1.2/) |
 | 2.1 | Mapa de Atores da Jornada: Seguro-Desemprego pela URA da CAIXA | [exercicio-2.1](exercicio-2.1/) |
 | 4.1 | API REST de TODO list (POST, GET e PUT) em FastAPI | repo próprio: [jcecilio/idp-4.1-api-tarefas](https://github.com/jcecilio/idp-4.1-api-tarefas) |
+| 4.2 | MCP server que consome a API do 4.1 | repo próprio: [jcecilio/idp-4.2-mcp-tarefas](https://github.com/jcecilio/idp-4.2-mcp-tarefas) |
 
 ## Como validar um exercício
 
