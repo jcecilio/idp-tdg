@@ -5,7 +5,7 @@
 **Organização focal:** CAIXA Econômica Federal (`A32`)
 **Data de referência do AS-IS:** dezembro de 2026
 **Fonte de evidências:** `B_relatorio_assistente_v3.md` (doravante **v3**). As referências "Ref. N" seguem a numeração da Seção 7 do v3.
-**Registro das decisões de modelagem:** `C_grill_transcript.md`
+**Registro das decisões de modelagem:** `C_grill_transcript.md`. As perguntas Q1–Q13 definem o modelo, e as perguntas Q14–Q24 definem em que camada fica cada ator.
 **Diagrama da jornada (Parte D):** `D_diagrama_asis.md`
 **Nome do arquivo:** no grill-me (Q13) o nome combinado foi `D_service_blueprint_asis.md`. Ele foi renomeado para `C_blueprint_asis.md`, que é o nome exigido pelo enunciado do exercício 3.1. O conteúdo não mudou.
 
@@ -38,8 +38,19 @@ Este blueprint usa a técnica proposta por **Shostack** como base. Dela vêm a *
 | D10 | **Todos os fail points entram, com a numeração do v3.** | Os do caminho principal ficam no fluxo central, os dos desvios nas ramificações e os de variação nas notas. A cor do marcador indica a gravidade. |
 | D11 | **Evidências Físicas com critério ampliado.** | Conta como evidência física *qualquer elemento perceptível que o cidadão pode reter ou citar como prova*. A linha **"Prova que o cidadão leva"** fica vazia quando não há prova, e esse vazio é registrado como achado. |
 | D12 | **Marcador ◐ de visibilidade enganosa.** | Usado em três casos sobre a Linha de Visibilidade (V1–V3), cada um ligado ao fail point que provoca. |
+| D13 | **`A32` fica no Backstage e dá nome à raia.** | No Frontstage, a CAIXA aparece só pelos canais `A06`, `A07` e `A15`. |
+| D14 | **`A06` fica só no Frontstage (E2–E5).** | As funções que o cidadão não vê ficam no Backstage com seus próprios atores (`A50`, sistema interno de consulta). |
+| D15 | **`A07` aparece nas duas camadas.** | O diálogo fica no Frontstage e a consulta sem acesso de escrita no Backstage. A Linha de Visibilidade passa entre as duas ações dele, no ponto do ◐ V3. |
+| D16 | **`A20` tem dois papéis em duas camadas.** | A operação (supervisão, *skill*, scripts e monitoria aplicados) fica no Backstage. Os contratos ficam em Suporte. |
+| D17 | **`A50` fica só no Backstage (E3, E6).** | O Frontstage da E6 mostra só a espera em linha. |
+| D18 | **`A28` fica em Suporte e a lacuna L2 no Backstage.** | Uma seta liga `A28` → ⬚ L2 atravessando a Linha de Interação Interna. O que fazer depois da devolução é responsabilidade da CAIXA. |
+| D19 | **`A29` fica em Suporte.** | Os canais do MTE aparecem no Frontstage com ⤴ e IDs próprios. |
+| D20 | **`A21` fica só em Suporte.** | Cadeia `A33` → `A21` → `A29` → Backstage da CAIXA, sem seta direta da Dataprev para a CAIXA. Isso sustenta o ◐ V1. |
+| D21 | **`A12` fica no Frontstage ⤴ e em Evidências Físicas.** | A tela "emitida" é a única prova que o cidadão leva em E1, e foi emitida por outra instituição. |
+| D22 | **`A15` fica no Frontstage como canal da CAIXA, incluindo as lotéricas.** | O desbloqueio e a regularização cadastral feitos na agência ficam no Backstage da E8, ligados ao DV2. |
+| D23 | **`A10` fica no Frontstage ⤴ só na E8.** | Na E2, o 158 aparece só na anotação do F6, como alternativa descartada. |
 
-**Implicação de D1 que não foi decidida explicitamente:** a CTPS Digital (`A12`), o Alô Trabalho 158 (`A10`), a Plataforma Facilita e o SINE (`A11/63`) são pontos de contato do **MTE**, não da CAIXA. Eles aparecem no Frontstage com o marcador **⤴ (contato externo)**. Ficam acima da Linha de Visibilidade, porque o cidadão os vê, mas fora da organização focal. É assim que o blueprint mostra o cidadão atravessando a fronteira entre instituições sem passar por um protocolo comum.
+**Implicação de D1 que não foi decidida explicitamente:** a CTPS Digital (`A12`), o Alô Trabalho 158 (`A10`), a Plataforma Facilita e o SINE (`A11/63`) são pontos de contato do **MTE**, não da CAIXA. Eles aparecem no Frontstage com o marcador **⤴ (contato externo)**. Ficam acima da Linha de Visibilidade, porque o cidadão os vê, mas fora da organização focal. É assim que o blueprint mostra o cidadão atravessando a fronteira entre instituições sem passar por um protocolo comum. As decisões D19, D21 e D23 confirmaram essa regra.
 
 ### 1.3 Legenda
 
@@ -56,6 +67,22 @@ Este blueprint usa a técnica proposta por **Shostack** como base. Dela vêm a *
 | **NV** | Nota de variação para outros públicos |
 | ∅ | Ausência de prova. O vazio é o achado. |
 
+### 1.4 Atores por camada
+
+| ID | Ator | Camada | Etapas | Observação |
+|---|---|---|---|---|
+| `A32` | CAIXA | **Backstage**, dando nome à raia | E1–E8 | Aparece no Frontstage só pelos canais `A06`, `A07` e `A15` (D13) |
+| `A06` | URA CAIXA Cidadão | **Frontstage** | E2–E5 | Só a interface (D14) |
+| `A07` | Atendente N1 | **Frontstage** e **Backstage** | E7 | O diálogo é visível, a consulta sem escrita não é. ◐ V3 entre as duas (D15) |
+| `A20` | Empresas de call center | **Backstage** (operação) e **Suporte** (contratos) | E6–E7 | D16 |
+| `A50` | Roteamento / DAC | **Backstage** | E3, E6 | D17 |
+| `A28` | Bancos terceiros | **Suporte** | E1, E5 | → ⬚ L2 no Backstage (D18) |
+| `A29` | MTE | **Suporte** | E1, E5, E7, E8 | Canais no Frontstage com ⤴ (D19) |
+| `A21` | Dataprev | **Suporte** | E1 | Sem seta direta para a CAIXA (D20) |
+| `A12` | CTPS Digital | **Frontstage ⤴** e **Evidências Físicas** | E1, E8 | Tela "emitida" (D21) |
+| `A15` | Agência, ATM e lotérica | **Frontstage**, com ação no **Backstage** | E8 | Desbloqueio cadastral no Backstage (D22) |
+| `A10` | Alô Trabalho 158 | **Frontstage ⤴** | E8 | Na E2, só na anotação do F6 (D23) |
+
 ---
 
 ## 2. Matriz do blueprint (etapas × camadas)
@@ -64,16 +91,16 @@ As linhas horizontais em **═** representam as três linhas divisórias.
 
 | Camada | **E1** Gatilho em casa | **E2** Discagem e saudação | **E3** Menu da URA | **E4** Identificação | **E5** Consulta automatizada | **E6** Fila para humano | **E7** Atendimento N1 | **E8** Desfecho ou recontato |
 |---|---|---|---|---|---|---|---|---|
-| **Evidências Físicas** | Tela, push e e-mail da CTPS Digital com "parcela emitida" ✓; extrato zerado ou CAIXA Tem sem saldo ~; guia SD/CD ✓; 0800 divulgado nos apps ✓ | Tom de chamada; saudação gravada "CAIXA Cidadão" ✓ (texto literal ?) | Locução das opções: opção 2 "Programas Sociais" ✓; opções 1, 5 e 9→1 ?; tons DTMF ~ | Pedido de CPF/PIS/NIS por voz ✓ | Locução de status da parcela ✓ (voz gravada ou sintética ?) | Música e avisos gravados ~; aviso de fora do expediente ✓; tempo estimado de espera ? | Voz do atendente N1 ✓; instrução verbal "procure o MTE, o 158, o Facilita, o SINE ou a agência" ~ | Extrato ou crédito no CAIXA Tem ✓; comprovante de saque ✓; protocolo do Facilita ✓; resposta padrão no Reclame Aqui ✓ |
-| ↳ *Prova que o cidadão leva* | Print da tela "emitida" (prova de outra instituição, o MTE) | ∅ | ∅ | ∅ | ∅ — protocolo ou SMS ? **⬚ L3** | ∅ | Protocolo falado ? **⬚ L3** | Só nos canais de escalada (Ouvidoria, Procon, Facilita) |
+| **Evidências Físicas** | Tela, push e e-mail da CTPS Digital (`A12`) com "parcela emitida" ✓; extrato zerado ou CAIXA Tem sem saldo ~; guia SD/CD ✓; 0800 divulgado nos apps ✓ | Tom de chamada; saudação gravada "CAIXA Cidadão" ✓ (texto literal ?) | Locução das opções: opção 2 "Programas Sociais" ✓; opções 1, 5 e 9→1 ?; tons DTMF ~ | Pedido de CPF/PIS/NIS por voz ✓ | Locução de status da parcela ✓ (voz gravada ou sintética ?) | Música e avisos gravados ~; aviso de fora do expediente ✓; tempo estimado de espera ? | Voz do atendente N1 ✓; instrução verbal "procure o MTE, o 158, o Facilita, o SINE ou a agência" ~ | Extrato ou crédito no CAIXA Tem ✓; comprovante de saque ✓; protocolo do Facilita ✓; resposta padrão no Reclame Aqui ✓ |
+| ↳ *Prova que o cidadão leva* | Print da tela "emitida" (`A12`), prova de outra instituição, o MTE | ∅ | ∅ | ∅ | ∅ — protocolo ou SMS ? **⬚ L3** | ∅ | Protocolo falado ? **⬚ L3** | Só nos canais de escalada (Ouvidoria, Procon, Facilita) |
 | **Ações do Cidadão (`A01`)** | Passam os 30 dias sem crédito ✓; vê "emitida" sem dinheiro na conta ~; testa apps ou WhatsApp e decide ligar ~ | Disca 0800 726 0207, gratuito de fixo e celular ✓ | Escuta as opções e digita, procurando "Seguro-Desemprego" ou "atendente" ~ | Digita CPF ou PIS ✓ | Ouve "parcela emitida/paga" sem saber a causa; pede humano ~ | Aguarda; a ligação pode cair; desiste ou tenta em outro horário ~ | Repete CPF e o relato ~; anota que deve "procurar o MTE ou a agência" ~ | Espera a próxima terça-feira de lote, vai à agência, aciona o MTE ou o empregador, reclama ou **liga de novo (→ E2)** ~ |
 | **═ Linha de Interação ═** | | | | | | | | |
-| **Frontstage** | CAIXA Tem e CAIXA Trabalhador (`A14/91`) ✓; WhatsApp CAIXA (`A47`) ✓ (cobertura do Seguro-Desemprego ?); **⤴** CTPS Digital (`A12`, MTE) ✓ | URA CAIXA Cidadão (`A06`, 24h por dia) ✓ | Árvore da URA (IVR) compartilhada entre PIS, Seguro-Desemprego, FGTS, Cartão e Programas Sociais ✓ | Captura de dígitos ou voz da URA ~ | Locução automatizada (`A06`) ✓ | Fila eletrônica (DAC) ~; humano de segunda a sexta das 8h às 21h e aos sábados das 10h às 16h ✓ | Atendente N1 (`A07`), terceirizado (`A20`), falando como CAIXA ✓ | Agência, ATM ou lotérica (`A15`) ✓; SAC/Ouvidoria CAIXA (`A09`) ✓; **⤴** 158 (`A10`), Facilita, SINE (`A11/63`), Ouvidoria MTE (`A56/57`) ✓ |
+| **Frontstage** | CAIXA Tem e CAIXA Trabalhador (`A14/91`) ✓; WhatsApp CAIXA (`A47`) ✓ (cobertura do Seguro-Desemprego ?); **⤴** CTPS Digital (`A12`, MTE) ✓ | URA CAIXA Cidadão (`A06`, 24h por dia) ✓ | Árvore da URA (`A06`) compartilhada entre PIS, Seguro-Desemprego, FGTS, Cartão e Programas Sociais ✓ | Captura de dígitos ou voz da URA (`A06`) ~ | Locução automatizada (`A06`) ✓ | Espera em linha para atendimento humano ~; humano de segunda a sexta das 8h às 21h e aos sábados das 10h às 16h ✓ | Atendente N1 (`A07`), terceirizado (`A20`), falando como CAIXA ✓ | Agência, ATM ou lotérica (`A15`) ✓; SAC/Ouvidoria CAIXA (`A09`) ✓; **⤴** 158 (`A10`), Facilita, SINE (`A11/63`), Ouvidoria MTE (`A56/57`) ✓ |
 | **═ Linha de Visibilidade ═** | **◐ V2** "emitida" esconde a cadeia bancária | | | | **◐ V1** "aguarde, estamos consultando" esconde que só se lê o último lote | | **◐ V3** a voz "CAIXA" esconde que o `A07` não pode alterar nada | |
-| **Backstage (CAIXA + `A20`/`A84`)** | Recebe o lote semanal ✓; batimento CPF ✓; cascata de pagamento: conta do lote (TED/PIX ao `A28`) → Poupança → Conta Corrente → Poupança Social Digital → saque ✓ | Recepção na rede 0800 e roteamento entre centrais multisites ~ | Roteamento (`A50`) por programa ~ | Consulta à base NIS e ao sistema interno; batimento com a Receita Federal; bloqueio preventivo se houver divergência ✓ | Leitura somente-consulta do **último lote** ✓; não lê a Dataprev em tempo real ~; **⬚ L2** devolução pelo `A28` ? | Distribuição por *skill* entre as posições do `A20` ~; trava automática fora do horário ~ | `A07` consulta lote, conta e bloqueios ~, **sem acesso de escrita** no MTE ✓; **⬚ L1** existe N2 interno? ? | Arquivos de retorno CAIXA → MTE ✓; estorno à Conta Suprimento ✓; **⬚ L2** reenvio automático? ? |
+| **Backstage (`A32` CAIXA + `A20`/`A84`)** | Recebe o lote semanal ✓; batimento CPF ✓; cascata de pagamento: conta do lote (TED/PIX ao `A28`) → Poupança → Conta Corrente → Poupança Social Digital → saque ✓ | Recepção na rede 0800 e roteamento entre centrais multisites ~ | Roteamento (`A50`) por programa ~ | Consulta à base NIS e ao sistema interno; batimento com a Receita Federal; bloqueio preventivo se houver divergência ✓ | Leitura somente-consulta do **último lote** ✓; não lê a Dataprev em tempo real ~; **⬚ L2** devolução pelo `A28` ? | DAC (`A50`) distribui por *skill* entre as posições do `A20` ~; trava automática fora do horário ~ | `A07` consulta lote, conta e bloqueios ~, **sem acesso de escrita** no MTE ✓; scripts e monitoria do `A20` ~; **⬚ L1** existe N2 interno? ? | Arquivos de retorno CAIXA → MTE ✓; estorno à Conta Suprimento ✓; desbloqueio e regularização cadastral na agência (`A15`) ✓ (DV2); **⬚ L2** reenvio automático? ? |
 | **═ Linha de Interação Interna ═** | | | | | | | | |
-| **Processos de Suporte (externos + contratos)** | Empregador (`A33`) envia a dispensa pelo eSocial ✓ → Dataprev cruza CNIS e eSocial ✓ → MTE (`A29`) gera o lote semanal ✓; FAT repassa à CAIXA em D-3 úteis ✓; `A28` aceita ou rejeita o crédito ~ | Contrato nº 11/2021 MTE–CAIXA (URA a R$ 0,68, sem item para atendimento humano, vencido em 04/2026) ✓; contrato 2026 (tarifa ?) | Manutenção da árvore e dos scripts pelo `A84` ~ (contrato vigente ?) | Base CPF da Receita Federal ✓; governança LGPD (`A67`) ✓ | Troca de arquivos em lote: MTE → CAIXA semanal; CAIXA → MTE diária e semanal ✓ | Contratos multisites com o `A20` (ex.: Plansul 2021–2024) ✓; contratos 2026 ? | Canal SIRCA, institucional entre CAIXA e MTE ✓; scripts e monitoria do `A20` ~ | Análise de recurso ou acerto no MTE → novo lote ✓ (prazo ?); TCU, CGU, BCB, Procon, DPU e Justiça ✓ |
-| **Fail points** | **F4** 🟠; DV1 **F2** 🔴; DV2 **F5** 🟠 | **F6** 🟠; **F11** ⚪; NV **F7** 🟠 | **F10** 🟡; NV **F7** 🟠 | DV2 **F5** 🟠; NV **F7** 🟠 | **F4** 🟠; DV1 **F2** 🔴 | **F8** 🟡; **F10** 🟡; **F11** ⚪ | **F1** 🔴; **F9** ⚪; **F8** 🟡; DV1 **F2** 🔴; DV2 **F5** 🟠 | **F1** 🔴; **F3** 🔴; **F12** ⚪; DV2 **F5** 🟠 |
+| **Processos de Suporte (externos + contratos)** | Empregador (`A33`) envia a dispensa pelo eSocial ✓ → Dataprev (`A21`) cruza CNIS e eSocial ✓ → MTE (`A29`) gera o lote semanal ✓; FAT repassa à CAIXA em D-3 úteis ✓; `A28` aceita ou rejeita o crédito ~ | Contrato nº 11/2021 MTE–CAIXA (URA a R$ 0,68, sem item para atendimento humano, vencido em 04/2026) ✓; contrato 2026 (tarifa ?) | Manutenção da árvore e dos scripts pelo `A84` ~ (contrato vigente ?) | Base CPF da Receita Federal ✓; governança LGPD (`A67`) ✓ | Troca de arquivos em lote: MTE (`A29`) → CAIXA semanal; CAIXA → MTE diária e semanal ✓ | Contratos multisites com o `A20` (ex.: Plansul 2021–2024) ✓; contratos 2026 ? | Canal SIRCA, institucional entre CAIXA e MTE (`A29`) ✓; contratos do `A20` que preveem scripts e monitoria ✓ | Análise de recurso ou acerto no MTE (`A29`) → novo lote ✓ (prazo ?); TCU, CGU, BCB, Procon, DPU e Justiça ✓ |
+| **Fail points** | **F4** 🟠; DV1 **F2** 🔴; DV2 **F5** 🟠 | **F6** 🟠 (158 descartado: cobrado de celular); **F11** ⚪; NV **F7** 🟠 | **F10** 🟡; NV **F7** 🟠 | DV2 **F5** 🟠; NV **F7** 🟠 | **F4** 🟠; DV1 **F2** 🔴 | **F8** 🟡; **F10** 🟡; **F11** ⚪ | **F1** 🔴; **F9** ⚪; **F8** 🟡; DV1 **F2** 🔴; DV2 **F5** 🟠 | **F1** 🔴; **F3** 🔴; **F12** ⚪; DV2 **F5** 🟠 |
 | **Espera e tempos** | Referência: crédito em até 30 dias ✓ (gatilho) | — | — | — | — | **W1** ⏳ | — | **W2** ⏳ · laço **W3** ⏳ |
 
 ### 2.1 Pontos de espera e tempos de referência
@@ -88,24 +115,24 @@ As linhas horizontais em **═** representam as três linhas divisórias.
 
 | Marcador | Etapa | O que o cidadão vê (acima da linha) | O que acontece de fato (abaixo da linha) | Fail point provocado |
 |---|---|---|---|---|
-| **◐ V1** | E5 | Locução do tipo *"aguarde, estamos consultando"*, que sugere consulta em tempo real ~ | Leitura somente-consulta do **último lote semanal**, sem acesso à Dataprev ✓/~ | **F4** |
+| **◐ V1** | E5 | Locução do tipo *"aguarde, estamos consultando"*, que sugere consulta em tempo real ~ | Leitura somente-consulta do **último lote semanal**, sem acesso à Dataprev (`A21`) ✓/~ | **F4** |
 | **◐ V2** | E1/E5 | Status **"parcela emitida"** na CTPS Digital (`A12`, ⤴ MTE) ✓ | Cadeia bancária até a 1ª terça-feira, mais a possível devolução pelo `A28`, cujo fluxo posterior é ? (**⬚ L2**) | **F4** |
-| **◐ V3** | E7 | Atendente que fala **em nome da CAIXA** ✓ | Funcionário terceirizado (`A20`) **sem acesso de escrita** e sem competência sobre o mérito ✓ | **F1** |
+| **◐ V3** | E7 | Atendente (`A07`) que fala **em nome da CAIXA** ✓ | O mesmo `A07`, funcionário terceirizado (`A20`), consulta o sistema **sem acesso de escrita** e sem competência sobre o mérito ✓ | **F1** |
 
 ### 2.3 Lacunas de bastidor (⬚)
 
 | Lacuna | Etapa | Pergunta em aberto (v3 Seção 6) | O que muda no desenho quando for respondida |
 |---|---|---|---|
 | **⬚ L1** Retaguarda N2 da CAIXA | E7 | Item 3: existe N2 interno para estornos e bloqueios antes do SIRCA? Qual o prazo? | Se existir, surge uma camada interna entre o `A07` e a Linha de Interação Interna. Se não existir, o fluxo sai do N1 direto para o MTE, e o F1 se agrava. |
-| **⬚ L2** Fluxo após devolução pelo `A28` | E5, E8 | Item 4: há reenvio automático para a Poupança Social Digital? Em quantos dias? O MTE é notificado? | Define se a ausência de crédito na E5 é passageira (W2 basta) ou exige que o cidadão aja (DV para agência ou MTE). |
+| **⬚ L2** Fluxo após devolução pelo `A28` | E5, E8 | Item 4: há reenvio automático para a Poupança Social Digital? Em quantos dias? O MTE é notificado? | Define se a ausência de crédito na E5 é passageira (W2 basta) ou exige que o cidadão aja (DV para agência ou MTE). A devolução vem do `A28`, em Suporte, mas o tratamento é da CAIXA (D18). |
 | **⬚ L3** Protocolo | E5, E7 | Item 2: a URA ou o N1 geram protocolo? Entregam por SMS? Permite retomar o atendimento? | Se não houver, a linha "Prova que o cidadão leva" fica vazia em E2–E7, e isso explica o F9 e o F12. |
 
 ### 2.4 Desvios e notas de variação
 
 | Código | Gatilho | Onde sai do cenário principal | Para onde vai | Fail points |
 |---|---|---|---|---|
-| **DV1** Divergência no eSocial/CNIS | Empregador (`A33`) envia dados inconsistentes; a Dataprev gera notificação ~ | E1 (notificação na CTPS Digital), E5 (a URA não explica a causa) | E7 → E8: ⤴ Facilita, recurso ou retificação pelo empregador | **F2** 🔴 |
-| **DV2** Bloqueio cadastral ou validação facial | Batimento com a Receita Federal ✓; falha de selfie no CAIXA Tem ~ | E1 (CAIXA Tem travado), E4 (bloqueio preventivo) | E7 → E8: agência física (`A15`) | **F5** 🟠 |
+| **DV1** Divergência no eSocial/CNIS | Empregador (`A33`) envia dados inconsistentes; a Dataprev (`A21`) gera notificação ~ | E1 (notificação na CTPS Digital), E5 (a URA não explica a causa) | E7 → E8: ⤴ Facilita, recurso ou retificação pelo empregador | **F2** 🔴 |
+| **DV2** Bloqueio cadastral ou validação facial | Batimento com a Receita Federal ✓; falha de selfie no CAIXA Tem ~ | E1 (CAIXA Tem travado), E4 (bloqueio preventivo) | E7 → E8: agência física (`A15`), onde o desbloqueio é feito no Backstage | **F5** 🟠 |
 | **NV `A45`/`A46`** | Idoso ou baixo letramento; pessoa surda ou com deficiência de fala | E2–E4 (voz e DTMF) | 0800 726 2492 (texto/TTY ?), Libras por vídeo (`A62/08`, cobertura ?), familiar (`A60`) | **F7** 🟠 |
 | **NV `A03`** Pescador (Seguro-Defeso) | Regime dividido entre INSS e MTE desde 01/11/2025 ✓ | E1, E5, E7, E8 | Pagamento na 2ª terça-feira ✓; biometria, CadÚnico, Reap | **FB1** 🔴 |
 | **NV doméstico** | Janela de 90 dias; recolhimento omitido pelo empregador ✓ | E1, E8 | Prazo menor no W3 | **FB2** 🟠 |
@@ -131,7 +158,7 @@ flowchart TB
 
   subgraph EF["EVIDÊNCIAS FÍSICAS"]
     direction LR
-    ef1["E1 · Push/tela CTPS: 'parcela emitida' ✓"]:::conf
+    ef1["E1 · Push/tela CTPS A12: 'parcela emitida' ✓"]:::conf
     ef2["E2 · Saudação 'CAIXA Cidadão' ✓"]:::conf
     ef3["E3 · Menu narrado (opções além da 2: ?)"]:::nv
     ef4["E4 · Pedido de CPF/PIS ✓"]:::conf
@@ -160,28 +187,30 @@ flowchart TB
 
   subgraph FS["FRONTSTAGE"]
     direction LR
-    fs1["E1 · CAIXA Tem / WhatsApp ✓ + ⤴ CTPS Digital (MTE)"]:::conf
+    fs1["E1 · CAIXA Tem / WhatsApp ✓ + ⤴ CTPS Digital A12 (MTE)"]:::conf
     fs2["E2 · URA A06 ✓"]:::conf
-    fs3["E3 · Menu multiprogramas ✓"]:::conf
-    fs4["E4 · Captura DTMF/voz ~"]:::inf
-    fs5["E5 · Locução automatizada ✓"]:::conf
-    fs6["E6 · Fila DAC ~ · seg–sex 8h–21h, sáb 10h–16h ✓"]:::inf
-    fs7["E7 · Atendente N1 (A07/A20) ✓"]:::conf
-    fs8["E8 · Agência A15, SAC A09 ✓ + ⤴ 158, Facilita, SINE"]:::conf
+    fs3["E3 · Menu multiprogramas A06 ✓"]:::conf
+    fs4["E4 · Captura DTMF/voz A06 ~"]:::inf
+    fs5["E5 · Locução automatizada A06 ✓"]:::conf
+    fs6["E6 · Espera em linha ~ · humano seg–sex 8h–21h, sáb 10h–16h ✓"]:::inf
+    fs7["E7 · Atendente N1 A07 (A20) ✓"]:::conf
+    fs8["E8 · Agência A15, SAC A09 ✓ + ⤴ 158 A10, Facilita, SINE"]:::conf
   end
 
   LV["═══ LINHA DE VISIBILIDADE ═══"]:::linha
 
-  subgraph BS["BACKSTAGE (CAIXA + A20/A84)"]
+  subgraph BS["BACKSTAGE (A32 CAIXA + A20/A84)"]
     direction LR
     bs1["E1 · Recebe lote; cascata de pagamento ✓"]:::conf
     bs2["E2 · Roteamento multisites ~"]:::inf
     bs3["E3 · Roteamento A50 por programa ~"]:::inf
     bs4["E4 · NIS + batimento Receita ✓"]:::conf
     bs5["E5 · Leitura somente-consulta do último lote ✓"]:::conf
-    bs6["E6 · Distribuição por skill ~"]:::inf
-    bs7["E7 · N1 consulta, sem escrita no MTE ✓"]:::conf
+    bs6["E6 · DAC A50: distribuição por skill (A20) ~"]:::inf
+    bs7["E7 · A07 consulta, sem escrita no MTE ✓"]:::conf
+    bs7b["E7 · Scripts e monitoria A20 ~"]:::inf
     bs8["E8 · Retorno CAIXA→MTE; estorno ✓"]:::conf
+    bs8b["E8 · Desbloqueio cadastral na agência A15 ✓ (DV2)"]:::conf
     L1["⬚ L1 · N2 interno da CAIXA? ?"]:::nv
     L2["⬚ L2 · Reenvio após devolução A28? ?"]:::nv
     bs7 -.-> L1
@@ -193,15 +222,15 @@ flowchart TB
 
   subgraph PS["PROCESSOS DE SUPORTE (externos + contratos)"]
     direction LR
-    ps1["E1 · eSocial (A33) → Dataprev → lote semanal MTE ✓"]:::conf
+    ps1["E1 · eSocial (A33) → Dataprev (A21) → lote semanal MTE (A29) ✓"]:::conf
     psb["E1/E5 · Banco A28 aceita/rejeita ~"]:::inf
     ps2["E2 · Contrato 11/2021 (URA R$ 0,68) ✓"]:::conf
     ps3["E3 · Manutenção da URA (A84) ~"]:::inf
     ps4["E4 · Base CPF Receita; LGPD ✓"]:::conf
     ps5["E5 · Troca de arquivos em lote ✓"]:::conf
     ps6["E6 · Contratos multisites A20 ✓"]:::conf
-    ps7["E7 · SIRCA CAIXA–MTE ✓"]:::conf
-    ps8["E8 · Recurso/acerto MTE → novo lote ✓"]:::conf
+    ps7["E7 · SIRCA CAIXA–MTE (A29) ✓; contratos A20 ✓"]:::conf
+    ps8["E8 · Recurso/acerto MTE (A29) → novo lote ✓"]:::conf
   end
 
   EF ~~~ AC ~~~ LI ~~~ FS ~~~ LV ~~~ BS ~~~ LII ~~~ PS
@@ -210,9 +239,13 @@ flowchart TB
   ac2 --> fs2
   ac5 --> fs5
   ac7 --> fs7
+  ac8 --> fs8
   fs5 --> bs5
+  fs6 --> bs6
   fs7 --> bs7
+  fs8 --> bs8b
   bs1 --> psb
+  psb -- "devolução do crédito" --> L2
   bs4 --> ps4
   bs5 --> ps5
   bs7 --> ps7
@@ -228,7 +261,7 @@ flowchart TB
   F2["F2 🔴 DV1 eSocial/CNIS"]:::critica
   F4["F4 🟠 'emitida' × sem crédito"]:::alta
   F5["F5 🟠 DV2 bloqueio/selfie"]:::alta
-  F6["F6 🟠 0800 × 158"]:::alta
+  F6["F6 🟠 0800 × 158 (158 descartado: cobrado de celular)"]:::alta
   F7["F7 🟠 NV A45/A46"]:::alta
   F8["F8 🟡 queda sem retorno"]:::mediaalta
   F10["F10 🟡 menu congestionado"]:::mediaalta
@@ -245,6 +278,7 @@ flowchart TB
   F4 -.- ac5
   F2 -.- ef1
   F5 -.- bs4
+  F5 -.- bs8b
   F6 -.- ac2
   F7 -.- ac3
   F10 -.- fs3
@@ -260,6 +294,7 @@ flowchart TB
   V1 -.- fs5
   V2 -.- fs1
   V3 -.- fs7
+  V3 -.- bs7
 ```
 
 ---
@@ -267,28 +302,28 @@ flowchart TB
 ## 4. Leitura conceitual por etapa
 
 ### E1 — Gatilho em casa (pré-serviço)
-A falha nasce **fora da CAIXA e antes da ligação**. A CTPS Digital, ponto de contato do MTE (⤴), mostra a parcela como "emitida". Enquanto isso, nos Processos de Suporte, o lote semanal ainda não foi liquidado ou o banco terceiro (`A28`) rejeitou o crédito. O status visível é verdadeiro para o MTE e enganoso para o cidadão (**◐ V2**). O cidadão leva para o 0800 um problema cuja causa está do outro lado da Linha de Interação Interna (**F4** 🟠). O gatilho temporal confirmado são os 30 dias sem crédito. Os desvios **DV1** (notificação por divergência no eSocial, **F2** 🔴) e **DV2** (CAIXA Tem travado por falha na selfie, **F5** 🟠) começam aqui.
+A falha nasce **fora da CAIXA e antes da ligação**. A CTPS Digital (`A12`), ponto de contato do MTE (⤴), mostra a parcela como "emitida". Enquanto isso, nos Processos de Suporte, o lote semanal ainda não foi liquidado ou o banco terceiro (`A28`) rejeitou o crédito. O status visível é verdadeiro para o MTE e enganoso para o cidadão (**◐ V2**). A tela "emitida" é a única prova que o cidadão leva para a ligação, e foi emitida por outra instituição. O cidadão leva para o 0800 um problema cuja causa está do outro lado da Linha de Interação Interna (**F4** 🟠). A cadeia de Suporte é `A33` → `A21` → `A29` → CAIXA, sem ligação direta entre a Dataprev e a CAIXA. O gatilho temporal confirmado são os 30 dias sem crédito. Os desvios **DV1** (notificação por divergência no eSocial, **F2** 🔴) e **DV2** (CAIXA Tem travado por falha na selfie, **F5** 🟠) começam aqui.
 
 ### E2 — Discagem e saudação
-O cidadão escolhe o 0800 da CAIXA mesmo quando o assunto é do MTE, porque o 158 é cobrado quando se liga de celular (**F6** 🟠). O Frontstage é só a voz gravada. Esta é a primeira etapa em que a linha "Prova que o cidadão leva" fica **vazia** (∅). No Suporte, o contrato histórico remunerava a chamada na URA sem um item separado para atendimento humano. O v3 trata isso como hipótese de incentivo à contenção (~), que reaparece em F10. **NV `A46`:** o canal de voz exclui a pessoa surda (**F7**).
+O cidadão escolhe o 0800 da CAIXA mesmo quando o assunto é do MTE, porque o 158 (`A10`) é cobrado quando se liga de celular (**F6** 🟠). O 158 não aparece no Frontstage desta etapa, porque o cidadão o descarta e não liga para ele. O Frontstage é só a voz gravada da URA (`A06`). Esta é a primeira etapa em que a linha "Prova que o cidadão leva" fica **vazia** (∅). No Suporte, o contrato histórico remunerava a chamada na URA sem um item separado para atendimento humano. O v3 trata isso como hipótese de incentivo à contenção (~), que reaparece em F10. **NV `A46`:** o canal de voz exclui a pessoa surda (**F7**).
 
 ### E3 — Menu da URA
-A árvore de opções é **compartilhada entre vários programas**, e o cidadão precisa traduzir "minha parcela não caiu" para a classificação da CAIXA (**F10** 🟡). Só a opção 2 está confirmada. O restante da árvore é ?, o que justifica a borda tracejada no Mermaid. A manutenção da árvore pelo `A84` fica em Suporte (D7).
+A árvore de opções é **compartilhada entre vários programas**, e o cidadão precisa traduzir "minha parcela não caiu" para a classificação da CAIXA (**F10** 🟡). Só a opção 2 está confirmada. O restante da árvore é ?, o que justifica a borda tracejada no Mermaid. O roteamento por programa (`A50`) fica no Backstage, e a manutenção da árvore pelo `A84` fica em Suporte (D7).
 
 ### E4 — Identificação
 É o único ponto do cenário principal em que o Backstage da CAIXA consulta um sistema externo em tempo real: o **batimento com a Receita Federal**. Quando há divergência, o resultado é o bloqueio preventivo, e a URA não oferece como desbloquear (**DV2**, **F5** 🟠). A exigência de dados antes de chegar ao humano pode conflitar com o art. 8º, parágrafo único, do Dec. 13.135/2026 (texto ✓; aplicação ao 0207 ~).
 
 ### E5 — Consulta automatizada
-É o centro do diagnóstico. A locução sugere uma consulta ao vivo (**◐ V1**), mas o Backstage só **lê o último lote**. A URA confirma o "emitido" sem conseguir explicar por que o crédito não chegou (**F4** 🟠). Se houve devolução pelo `A28`, o blueprint não sabe dizer se o sistema vai reenviar sozinho ou se o cidadão precisa agir (**⬚ L2**). Também não há protocolo verificado (**⬚ L3**). O cidadão sai da etapa sem resposta e sem prova, e pede um atendente humano.
+É o centro do diagnóstico. A locução sugere uma consulta ao vivo (**◐ V1**), mas o Backstage só **lê o último lote**. A ausência de seta entre a Dataprev (`A21`) e a CAIXA mostra por que a URA não sabe a causa do problema. A URA confirma o "emitido" sem conseguir explicar por que o crédito não chegou (**F4** 🟠). Se houve devolução pelo `A28`, o blueprint não sabe dizer se o sistema vai reenviar sozinho ou se o cidadão precisa agir (**⬚ L2**). Essa decisão cabe à CAIXA, não ao banco terceiro. Também não há protocolo verificado (**⬚ L3**). O cidadão sai da etapa sem resposta e sem prova, e pede um atendente humano.
 
 ### E6 — Fila para humano
-Aqui fica o primeiro ponto de espera, **W1** ⏳. O decreto exige até 20 s para 80% das chamadas e até 5 min para as demais. O tempo real é desconhecido (?). Pelo expediente confirmado, ficam **18 h por semana sem atendimento humano** em relação ao mínimo do decreto (**F11** ⚪). A queda da ligação sem retorno joga o cidadão de volta à E2 (**F8** 🟡). A fila disputa capacidade com o Abono e outros programas (**F10** 🟡).
+Aqui fica o primeiro ponto de espera, **W1** ⏳. O cidadão percebe só a espera em linha. O DAC (`A50`), que distribui a chamada entre as posições do `A20`, fica no Backstage. O decreto exige até 20 s para 80% das chamadas e até 5 min para as demais. O tempo real é desconhecido (?). Pelo expediente confirmado, ficam **18 h por semana sem atendimento humano** em relação ao mínimo do decreto (**F11** ⚪). A queda da ligação sem retorno joga o cidadão de volta à E2 (**F8** 🟡). A fila disputa capacidade com o Abono e outros programas (**F10** 🟡). Os contratos multisites do `A20`, em Suporte, moldam essa operação.
 
 ### E7 — Atendimento N1
-A voz é da CAIXA, mas quem atende é um funcionário terceirizado, sem acesso de escrita e sem competência sobre o mérito (**◐ V3**). O cidadão repete o que já tinha digitado na URA (**F9** ⚪), uma quebra de contexto **dentro** do próprio Backstage. O atendente só pode consultar e redirecionar verbalmente para um ponto ⤴ do MTE, sem transferência assistida nem protocolo comum (**F1** 🔴). Abaixo dele há uma lacuna: não se sabe se existe N2 (**⬚ L1**). A única saída institucional verificada é o SIRCA, que fica em Suporte.
+O `A07` aparece nas duas camadas. No Frontstage está a voz que fala em nome da CAIXA. No Backstage, o mesmo funcionário terceirizado consulta o sistema sem acesso de escrita e sem competência sobre o mérito (**◐ V3**). O cidadão repete o que já tinha digitado na URA (**F9** ⚪), uma quebra de contexto **dentro** do próprio Backstage. Os scripts e a monitoria do `A20` também são operação de Backstage, e só os contratos ficam em Suporte. O atendente só pode consultar e redirecionar verbalmente para um ponto ⤴ do MTE, sem transferência assistida nem protocolo comum (**F1** 🔴). Abaixo dele há uma lacuna: não se sabe se existe N2 (**⬚ L1**). A única saída institucional verificada é o SIRCA, que fica em Suporte com o MTE (`A29`).
 
 ### E8 — Desfecho ou recontato (pós-serviço)
-Há quatro saídas: receber o crédito, ir à agência, acionar o MTE ou o empregador, ou **ligar de novo**. As três últimas passam por **W2** ⏳, porque toda correção depende do próximo lote. A quarta fecha o laço E8 → E2 (*failure demand*) e soma **W3** ⏳ contra o prazo de 120 dias (**F3** 🔴). Os canais de reclamação devolvem o cidadão ao próprio 0800 (**F12** ⚪), e esse vaivém deixa espaço para golpistas (`A44`). Só nesta etapa aparece uma prova que o cidadão pode guardar, e ela vem quase sempre de canais de escalada, não da URA.
+Há quatro saídas: receber o crédito, ir à agência (`A15`), acionar o MTE pelo 158 (`A10` ⤴) ou pelo Facilita, ou **ligar de novo**. A agência **resolve** o desbloqueio cadastral do DV2 no Backstage. A URA não resolveu isso na E4, mas a solução exige que o cidadão vá até lá: ela existe, só que fora do canal por onde ele entrou. As saídas pelo MTE passam por **W2** ⏳, porque toda correção depende do próximo lote. A última saída fecha o laço E8 → E2 (*failure demand*) e soma **W3** ⏳ contra o prazo de 120 dias (**F3** 🔴). Os canais de reclamação devolvem o cidadão ao próprio 0800 (**F12** ⚪), e esse vaivém deixa espaço para golpistas (`A44`). Só nesta etapa aparece uma prova que o cidadão pode guardar, e ela vem quase sempre de canais de escalada, não da URA.
 
 ### Síntese
 O blueprint mostra quatro padrões estruturais:
@@ -314,7 +349,12 @@ A célula **Camada × E*k*** da matriz corresponde ao item da **Seção 3, Etapa
 | Processos de Suporte | (d), a parte externa à CAIXA, e (e) |
 | Fail points | (g) e Seção 5 |
 
-**Exceção pela decisão D1:** os elementos do MTE, da Dataprev, da Receita Federal e do `A28` que o v3 coloca no Backstage (Seção 2, linha "Backstage", E1, E5 e E8) foram **movidos para Processos de Suporte**. Os elementos ⤴ (`A12`, `A10`, Facilita, `A11/63`, `A56/57`) continuam no Frontstage, marcados como externos.
+**Exceções pelas decisões D1 e D13–D23:**
+- Os elementos do MTE, da Dataprev, da Receita Federal e do `A28` que o v3 coloca no Backstage (Seção 2, linha "Backstage", E1, E5 e E8) foram **movidos para Processos de Suporte**.
+- Os elementos ⤴ (`A12`, `A10`, Facilita, `A11/63`, `A56/57`) continuam no Frontstage, marcados como externos.
+- A fila DAC (`A50`), que o v3 coloca no Frontstage da E6, foi **movida para o Backstage** (D17).
+- Os scripts e a monitoria do `A20`, que o v3 coloca em Suporte na E7, foram **movidos para o Backstage**. Em Suporte ficam só os contratos (D16).
+- O desbloqueio cadastral na agência, que vem de E8(a)(2) no v3, foi registrado no **Backstage da E8** (D22).
 
 ### 5.2 Marcadores
 
@@ -344,13 +384,14 @@ A célula **Camada × E*k*** da matriz corresponde ao item da **Seção 3, Etapa
 | ⬚ L2 | E1(d), E5(d); Seção 4 (Visibilidade, caso 2); Seção 6, item 4 | `AUD13` |
 | ⬚ L3 | E5(b), E7(b); Seção 6, item 2 | Ref. 8, 38 |
 | DV1 | E1(a) gatilho (3), E1(d) | Ref. 15, 39 |
-| DV2 | E1(a) gatilho (4), E4(d) | Ref. 1, 34 |
+| DV2 | E1(a) gatilho (4), E4(d), E8(a)(2) | Ref. 1, 34 |
 | 18 h/semana (W1) | Cálculo deste documento a partir de E6(c) ✓ e E6(f) ✓ | Ref. 4, 7 |
 
 ### 5.3 O que este documento acrescenta ao v3
 
 1. **Reclassificação das camadas pela decisão D1.** Os elementos externos à CAIXA saíram do Backstage e foram para Processos de Suporte, e o marcador ⤴ passou a indicar os pontos de contato do MTE.
-2. **Pontos de espera W1–W3**, incluindo o cálculo das 18 h semanais sem humano.
-3. **Linha "Prova que o cidadão leva"**, com o vazio (∅) registrado como achado em E2–E7.
-4. **Marcador ◐**, que separa a visibilidade enganosa dos fail points.
-5. **Correção da atribuição metodológica** (Seção 1.1).
+2. **Posição de cada ator nas camadas** (Seção 1.4, D13–D23). Inclui atores em duas camadas (`A07`, `A20`, `A12`, `A15`) e a lacuna L2 separada do `A28`, que a origina.
+3. **Pontos de espera W1–W3**, incluindo o cálculo das 18 h semanais sem humano.
+4. **Linha "Prova que o cidadão leva"**, com o vazio (∅) registrado como achado em E2–E7.
+5. **Marcador ◐**, que separa a visibilidade enganosa dos fail points.
+6. **Correção da atribuição metodológica** (Seção 1.1).

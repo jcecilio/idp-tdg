@@ -1,6 +1,6 @@
 # Diagrama da jornada AS-IS: Atendimento ao Seguro-Desemprego pela URA da CAIXA
 
-**Origem:** este diagrama vem do Service Blueprint da Parte C (`C_blueprint_asis.md`), e esse blueprint vem das decisões registradas no grill-me (`C_grill_transcript.md`, Q1–Q13). A evidência de cada elemento está no `B_relatorio_assistente_v3.md`.
+**Origem:** este diagrama vem do Service Blueprint da Parte C (`C_blueprint_asis.md`), e esse blueprint vem das decisões registradas no grill-me (`C_grill_transcript.md`: Q1–Q13 definem o modelo, Q14–Q24 a camada de cada ator). A evidência de cada elemento está no `B_relatorio_assistente_v3.md`.
 
 **Cenário:** trabalhador formal (`A01`) cuja parcela aparece como "emitida" na CTPS Digital, mas não foi creditada. **Organização focal:** CAIXA (`A32`).
 
